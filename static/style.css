@@ -1,0 +1,884 @@
+/* CSS STYLES COPIED FROM INDEX/ABOUT US FOR CONSISTENCY */
+        :root {
+            --primary: #8C4D26; /* Deep Caramel Brown (Tea Color) */
+            --secondary: #93C5FD; /* Soft Celestial Blue */
+            --dark-bg: #1e1e1e; /* Darkest background */
+            --mid-dark-bg: #1f2937; /* Background for header/nav */
+            --foreground: #f0f0f0; /* Light text */
+            --muted: #a0a0a0; /* Muted gray text */
+            --success-color: #A7F3D0; /* Mint Green for prices/success */
+            --radius: 0.75rem;
+            --shadow-subtle: 0 4px 10px rgba(0, 0, 0, 0.5);
+            --shadow-primary: 0 0 20px rgba(140, 77, 38, 0.5);
+            --form-bg: #2a2a2a; /* Background for the form panel */
+        }
+
+        /* Base Body Styles - COPIED FROM INDEX.HTML */
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('../static/image/milkyway_bg.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: var(--dark-bg);
+            color: var(--foreground);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header {
+            background-color: var(--mid-dark-bg);
+            box-shadow: var(--shadow-subtle);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0;
+        }
+        .header-content p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* --- NAVIGATION STYLES --- */
+        .nav-container {
+            padding: 1rem 0;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: var(--mid-dark-bg);
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+        .nav-links div a {
+            color: #9ca3af;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .nav-links div a:hover {
+            color: var(--foreground);
+        }
+        /* Highlight Contact link */
+        .nav-links div a[href="/contact"] {
+            color: var(--primary);
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- CONTACT SECTION STYLES --- */
+        .contact-section {
+            padding-bottom: 4rem;
+        }
+
+        .contact-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .contact-grid {
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* Left Side: Contact Info */
+        .contact-info {
+            flex: 1;
+            background-color: var(--form-bg);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: 0 0 15px rgba(147, 197, 253, 0.3); /* Secondary shadow */
+        }
+        .contact-info h3 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            border-bottom: 1px solid var(--muted);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: var(--foreground);
+        }
+        .contact-detail svg {
+            color: var(--secondary);
+            width: 24px;
+            height: 24px;
+            margin-right: 1rem;
+        }
+        .contact-detail p {
+            margin: 0;
+        }
+        .contact-detail a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        /* Right Side: Contact Form */
+        .contact-form-container {
+            flex: 2;
+            background-color: var(--form-bg);
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-primary);
+        }
+        .contact-form-container h3 {
+            color: var(--primary);
+            font-size: 1.75rem;
+            border-bottom: 1px solid var(--muted);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        .form-group input, .form-group textarea {
+            width: 95%;
+            padding: 0.75rem;
+            border: 1px solid #555;
+            border-radius: 0.5rem;
+            background-color: #333;
+            color: var(--foreground);
+            font-size: 1rem;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-button {
+            background-color: var(--primary);
+            color: var(--dark-bg);
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .submit-button:hover {
+            background-color: #6a3a1f;
+        }
+
+        /* Media Query for responsiveness */
+        @media (max-width: 768px) {
+            .contact-grid {
+                flex-direction: column;
+            }
+            .contact-info, .contact-form-container {
+                padding: 1.5rem;
+            }
+            .contact-info {
+                order: 2; /* Move info below the form on mobile */
+            }
+            .contact-form-container {
+                order: 1;
+            }
+        }
+         /* CSS STYLES COPIED AND MODIFIED FOR MILK TEA THEME */
+        :root {
+            --primary: #8C4D26; /* Deep Caramel Brown (Tea Color) */
+            --secondary: #93C5FD; /* Soft Celestial Blue */
+            --dark-bg: #1e1e1e; /* Darkest background */
+            --mid-dark-bg: #1f2937; /* Background for header/nav */
+            --foreground: #f0f0f0; /* Light text */
+            --muted: #a0a0a0; /* Muted gray text */
+            --success-color: #A7F3D0; /* Mint Green for prices/success */
+            --white: #ffffff;
+            --black: #000000;
+            --radius: 0.75rem;
+            --shadow-subtle: 0 4px 10px rgba(0, 0, 0, 0.5);
+            --shadow-primary: 0 0 20px rgba(140, 77, 38, 0.5); /* Brown shadow */
+            --shadow-secondary: 0 0 15px var(--secondary);
+            --auth-button-login: #93C5FD; /* Blue for Login */
+            --auth-button-signup: #8C4D26; /* Brown for Signup */
+        }
+
+        /* Base Body Styles */
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('../static/image/milkyway_bg.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: var(--dark-bg);
+            color: var(--foreground);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header {
+            background-color: var(--mid-dark-bg);
+            box-shadow: var(--shadow-subtle);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0;
+        }
+        .header-content p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* --- NAVIGATION STYLES --- */
+        .nav-container {
+            padding: 1rem 0;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: var(--mid-dark-bg);
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+
+        .nav-links > div:first-child {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links div a {
+            color: #9ca3af;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .nav-links div a:hover {
+            color: var(--white);
+        }
+
+        /* Auth Buttons */
+        .signup, .login {
+            background-color: var(--auth-button-signup);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s;
+            margin-left: 0.5rem;
+        }
+        .login { background-color: var(--auth-button-login); color: var(--dark-bg); }
+        .signup:hover { background-color: #6a3a1f; }
+        .login:hover { background-color: #60a5fa; }
+        .logout-button {
+            background-color: #ef4444;
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            margin-left: 0.5rem;
+        }
+
+        /* Active link style (Home) */
+        .nav-links div a[href="/"] {
+            color: var(--primary);
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- MAIN CONTENT LAYOUT --- */
+        #home {
+            display: flex;
+            gap: 2rem;
+            padding-bottom: 4rem;
+        }
+        .product-catalogue {
+            flex: 3;
+        }
+        #cart {
+            flex: 1;
+            padding: 1.5rem;
+            background-color: #2a2a2a;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-secondary);
+            height: fit-content;
+        }
+
+        /* --- CATALOGUE STYLES --- */
+        .product-catalogue h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            background-color: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(140, 77, 38, 0.4);
+        }
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-card h3 {
+            font-size: 1.1rem;
+            color: var(--foreground);
+            margin: 0.5rem 0 0.25rem 0;
+        }
+        .product-card p {
+            font-weight: bold;
+            color: var(--success-color);
+            margin-bottom: 0.75rem;
+        }
+        .add-to-cart {
+            background-color: var(--success-color);
+            color: var(--dark-bg);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        .add-to-cart:hover {
+            background-color: #6EE7B7;
+        }
+
+        /* --- CART STYLES --- */
+        #cart h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            margin-bottom: 1rem;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #333;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Total Section */
+        #cart .border-t {
+            border-top: 1px solid var(--muted);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        #cart p {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        #cart p span {
+            color: var(--success-color);
+            font-size: 1.5rem;
+        }
+        .buy-now-button {
+            background-color: var(--primary);
+            color: var(--dark-bg);
+            border: none;
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        .buy-now-button:hover {
+            background-color: #6a3a1f;
+            box-shadow: 0 0 15px rgba(140, 77, 38, 0.7);
+        }
+        .remove-item {
+            background: none;
+            color: var(--secondary);
+            border: 1px solid var(--secondary);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            line-height: 1;
+            padding: 0;
+        }
+        .remove-item:hover {
+            background-color: var(--secondary);
+            color: var(--dark-bg);
+        }
+
+        /* MODAL STYLES */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #2a2a2a;
+            padding: 2rem;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 450px;
+            box-shadow: var(--shadow-primary);
+            border: 1px solid var(--primary);
+            color: var(--foreground);
+        }
+        .modal-content h2 {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .input-group input, .input-group select {
+            width: 95%;
+            padding: 0.75rem;
+            border: 1px solid #555;
+            border-radius: 0.5rem;
+            background-color: #333;
+            color: var(--foreground);
+        }
+        .modal-actions button.primary, .modal-content button.primary {
+            background-color: var(--primary);
+            color: var(--dark-bg);
+        }
+        .modal-actions button.primary:hover {
+            background-color: #6a3a1f;
+        }
+
+        /* MEDIA QUERIES */
+        @media (max-width: 768px) {
+            #home {
+                flex-direction: column;
+            }
+            #cart {
+                order: -1;
+                width: 100%;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+/* CSS STYLES COPIED AND MODIFIED FOR MILK TEA THEME */
+        :root {
+            --primary: #8C4D26; /* Deep Caramel Brown (Tea Color) */
+            --secondary: #93C5FD; /* Soft Celestial Blue */
+            --dark-bg: #1e1e1e; /* Darkest background */
+            --mid-dark-bg: #1f2937; /* Background for header/nav */
+            --foreground: #f0f0f0; /* Light text */
+            --muted: #a0a0a0; /* Muted gray text */
+            --success-color: #A7F3D0; /* Mint Green for prices/success */
+            --radius: 0.75rem;
+            --shadow-subtle: 0 4px 10px rgba(0, 0, 0, 0.5);
+            --shadow-primary: 0 0 20px rgba(140, 77, 38, 0.5);
+            --shadow-secondary: 0 0 15px var(--secondary);
+        }
+
+        /* Base Body Styles - COPIED FROM INDEX.HTML */
+        body {
+            /* Using a cosmic/starry background for 'MilkyWay' theme */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('../static/image/milkyway_bg.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: var(--dark-bg);
+            color: var(--foreground);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- HEADER STYLES (Same as Index) --- */
+        .main-header {
+            background-color: var(--mid-dark-bg);
+            box-shadow: var(--shadow-subtle);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0;
+        }
+        .header-content p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* --- NAVIGATION STYLES (Same as Index) --- */
+        .nav-container {
+            padding: 1rem 0;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: var(--mid-dark-bg);
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+        .nav-links div a {
+            color: #9ca3af;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .nav-links div a:hover {
+            color: var(--foreground);
+        }
+        .nav-links div a[href="/about"] { /* Active Link Style */
+            color: var(--primary);
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- ABOUT SECTION STYLES (Keeping the dark panel for clarity) --- */
+        .about-section {
+            padding: 2rem 0 4rem 0;
+        }
+        .section-content {
+            /* Using the slightly darker panel color from the cart/modal on the index page */
+            background-color: #2a2a2a;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-primary); /* Brown shadow matching index */
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary); /* Celestial Blue Title */
+            margin-bottom: 2.5rem;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        .about-grid {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+        .about-image {
+            flex: 1;
+        }
+        .about-image img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-subtle);
+        }
+        .about-content {
+            flex: 2;
+        }
+        .about-content h3 {
+            font-size: 1.75rem;
+            color: var(--primary); /* Caramel Brown Subtitle */
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        .about-content p {
+            font-size: 1.1rem;
+            color: var(--foreground);
+            margin-bottom: 1rem;
+        }
+
+        /* --- VALUE ITEMS (Star Traits) --- */
+        .about-values {
+            display: flex;
+            justify-content: space-around;
+            gap: 2rem;
+            text-align: center;
+        }
+        .value-item {
+            flex: 1;
+            /* Slightly lighter background for value items */
+            background-color: #333;
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--mid-dark-bg);
+            transition: transform 0.3s;
+        }
+        .value-item:hover {
+            transform: translateY(-8px);
+            /* Matching secondary shadow for hover */
+            box-shadow: var(--shadow-secondary);
+        }
+        .value-icon svg {
+            color: var(--success-color); /* Mint Green Icon, matching prices */
+            width: 48px;
+            height: 48px;
+            margin-bottom: 0.75rem;
+        }
+        .value-content h4 {
+            font-size: 1.25rem;
+            color: var(--secondary); /* Celestial Blue Heading */
+            margin-top: 0;
+        }
+
+        /* Media Query for responsiveness */
+        @media (max-width: 768px) {
+            .about-grid {
+                flex-direction: column;
+            }
+            .about-values {
+                flex-direction: column;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        /* CSS STYLES COPIED FROM INDEX/ABOUT US FOR CONSISTENCY */
+        :root {
+            --primary: #8C4D26; /* Deep Caramel Brown (Tea Color) */
+            --secondary: #93C5FD; /* Soft Celestial Blue */
+            --dark-bg: #1e1e1e; /* Darkest background */
+            --mid-dark-bg: #1f2937; /* Background for header/nav */
+            --foreground: #f0f0f0; /* Light text */
+            --muted: #a0a0a0; /* Muted gray text */
+            --success-color: #A7F3D0; /* Mint Green for prices/success */
+            --radius: 0.75rem;
+            --shadow-subtle: 0 4px 10px rgba(0, 0, 0, 0.5);
+            --shadow-primary: 0 0 20px rgba(140, 77, 38, 0.5);
+        }
+
+        /* Base Body Styles - COPIED FROM INDEX.HTML */
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('../static/image/milkyway_bg.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-color: var(--dark-bg);
+            color: var(--foreground);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* --- HEADER STYLES --- */
+        .main-header {
+            background-color: var(--mid-dark-bg);
+            box-shadow: var(--shadow-subtle);
+            padding: 1.5rem 0;
+        }
+        .header-content h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0;
+        }
+        .header-content p {
+            color: var(--muted);
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* --- NAVIGATION STYLES --- */
+        .nav-container {
+            padding: 1rem 0;
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem 1rem;
+            background-color: var(--mid-dark-bg);
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+        .nav-links div a {
+            color: #9ca3af;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            transition: color 0.2s;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        .nav-links div a:hover {
+            color: var(--foreground);
+        }
+        /* Highlight Menu link */
+        .nav-links div a[href="/services"] {
+            color: var(--primary);
+            font-weight: bold;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* --- MENU SPECIFIC STYLES --- */
+        .menu-section {
+            padding-bottom: 4rem;
+        }
+        .menu-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 10px var(--dark-bg);
+        }
+
+        .category-container {
+            margin-bottom: 3.5rem;
+            background-color: #2a2a2a;
+            padding: 2.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-primary);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        .category-header h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 0;
+            font-weight: 700;
+        }
+        .category-header span {
+            margin-left: 10px;
+            color: var(--muted);
+            font-style: italic;
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item-card {
+            background-color: #333;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            transition: transform 0.2s;
+        }
+        .menu-item-card:hover {
+            transform: scale(1.02);
+            background-color: #3d3d3d;
+        }
+
+        .item-details {
+            flex-grow: 1;
+            padding-right: 1rem;
+        }
+
+        .item-details h4 {
+            color: var(--foreground);
+            font-size: 1.25rem;
+            margin: 0 0 0.25rem 0;
+        }
+        .item-details p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            margin: 0 0 0.5rem 0;
+        }
+        .item-price {
+            font-weight: bold;
+            color: var(--success-color);
+            font-size: 1.4rem;
+            white-space: nowrap; /* Keep price on one line */
+        }

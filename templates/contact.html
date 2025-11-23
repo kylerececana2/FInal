@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - MilkyWay Tea 🪐</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+
+    </style>
+    <script>
+        function submitContactForm(event) {
+            event.preventDefault(); // Stop the form from submitting normally
+
+            const name = document.getElementById('contact-name').value.trim();
+
+            if (name) {
+                alert(`Thank you, ${name}! Your cosmic message has been received by our crew. We will orbit back to you shortly!`);
+            } else {
+                alert("Please enter your name before sending your message.");
+            }
+
+            // Clear the form fields (optional)
+            document.getElementById('contactForm').reset();
+        }
+    </script>
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>MilkyWay Tea 🌌</h1>
+            <p>Your cosmic stop for celestial milk tea and delightful beverages.</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/services">Menu</a>
+                <a href="/contact" class="active-link">Contact</a>
+            </div>
+            </nav>
+    </div>
+
+    <main class="container contact-section">
+        <h2 class="contact-title">Contact Our Cosmic Crew 💬</h2>
+
+        <div class="contact-grid">
+
+            <div class="contact-form-container">
+                <h3>Send Us a Transmission</h3>
+                <form id="contactForm" onsubmit="submitContactForm(event)">
+                    <div class="form-group">
+                        <label for="contact-name">Your Galactic Name</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Your Orbiting Email</label>
+                        <input type="email" id="contact-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-subject">Subject of Your Message</label>
+                        <input type="text" id="contact-subject">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Your Cosmic Message</label>
+                        <textarea id="contact-message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Launch Message 🚀</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h3>Reach Our Home Base</h3>
+
+                <div class="contact-detail">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <div>
+                        <p><strong>Celestial Location:</strong></p>
+                        <p>Orion Spur, Galactic Sector 3, Unit 12-A<br>Near the Planet of Chewy Boba</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-5.65-5.65A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <div>
+                        <p><strong>Cosmic Line:</strong></p>
+                        <p><a href="tel:+639123456789">+63 912 345 6789</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <div>
+                        <p><strong>Mission Control Email:</strong></p>
+                        <p><a href="mailto:order@milkywaytea.com">order@milkywaytea.com</a></p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 3rem;">Operating Hours</h3>
+                <div style="color: var(--muted);">
+                    <p>Monday - Friday: 10:00 AM - 10:00 PM</p>
+                    <p>Saturday - Sunday: 11:00 AM - 11:00 PM</p>
+                    <p>Orbiting Holidays: Please check our announcements!</p>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</body>
+</html>

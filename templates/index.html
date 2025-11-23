@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MilkyWay Tea</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+     <style>
+
+        </style>
+
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>MilkyWay Tea 🌌</h1>
+            <p>Your cosmic stop for celestial milk tea and delightful beverages.</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/services">Menu</a> <a href="/contact" class="active-link">Contact</a>
+            </div>
+            <div id="auth-buttons" style="display: flex; align-items: center;">
+                </div>
+        </nav>
+    </div>
+
+    <main id="home" class="container">
+
+        <section class="product-catalogue">
+            <h2>Our Galactic Menu 🪐</h2>
+            <div class="products-grid">
+
+                <div class="product-card" data-id="classic" data-name="MilkyWay Classic" data-price="90" data-desc="The signature original milk tea. Perfectly balanced sweetness with chewy pearls. A true classic." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/classic.jpg" height="1212" width="1200"/>
+                    <h3>MilkyWay Classic</h3>
+                    <p>₱90</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('classic', 'MilkyWay Classic', 90)">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-id="darkchoco" data-name="Dark Chocolate Nebula" data-price="120" data-desc="Rich, velvety dark chocolate swirled with fresh milk. A decadent treat for chocolate lovers." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/dark.jpg" height="275" width="183"/>
+                    <h3>Dark Chocolate Nebula</h3>
+                    <p>₱120</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('darkchoco', 'Dark Chocolate Nebula', 120)">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-id="creamcheese" data-name="Stardust Cream Cheese" data-price="130" data-desc="Our premium milk tea topped with a thick, savory-sweet layer of cream cheese foam." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/cream.jpg" height="450" width="337"/>
+                    <h3>Stardust Cream Cheese</h3>
+                    <p>₱130</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('creamcheese', 'Stardust Cream Cheese', 130)">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-id="taro" data-name="Purple Planet Taro" data-price="100" data-desc="Earthy and sweet taro flavor with a vibrant purple hue. A creamy and comforting blend." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/taro.jpg" height="257" width="196"/>
+                    <h3>Purple Planet Taro</h3>
+                    <p>₱100</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('taro', 'Purple Planet Taro', 100)">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-id="wintermelon" data-name="Comet Wintermelon" data-price="110" data-desc="Refreshing and light, with the unique caramel-like taste of wintermelon. Excellent served cold." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/winter.jpg" height="183" width="275"/>
+                    <h3>Comet Wintermelon</h3>
+                    <p>₱110</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('wintermelon', 'Comet Wintermelon', 110)">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-id="passion" data-name="Passion Fruit Star" data-price="125" data-desc="A zesty and tangy fruit tea made with real passion fruit pulp. No milk, purely refreshing." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/pass.jpg" height="275" width="183"/>
+                    <h3>Passion Fruit Star</h3>
+                    <p>₱125</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('passion', 'Passion Fruit Star', 125)">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-id="pearls" data-name="Extra Celestial Pearls" data-price="20" data-desc="An extra scoop of our signature brown sugar boba pearls. Addictive chewiness." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/extra.jpg" height="225" width="225"/>
+                    <h3>Extra Celestial Pearls</h3>
+                    <p>₱20</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('pearls', 'Extra Celestial Pearls', 20)">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-id="pudding" data-name="Cosmic Pudding" data-price="25" data-desc="Silky smooth egg pudding for a delightful texture boost in any drink." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/egg.jpg" height="360" width="640"/>
+                    <h3>Cosmic Pudding</h3>
+                    <p>₱25</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('pudding', 'Cosmic Pudding', 25)">Add to Cart</button>
+                </div>
+
+                <div class="product-card" data-id="brownsugar" data-name="Black Hole Brown Sugar" data-price="140" data-desc="Fresh milk and intensely caramelized brown sugar syrup. A powerful and popular choice." onclick="openProductDetails(this)">
+
+                    <img src="../static/images/brwon.jpg" height="225" width="225"/>
+                    <h3>Black Hole Brown Sugar</h3>
+                    <p>₱140</p>
+                    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('brownsugar', 'Black Hole Brown Sugar', 140)">Add to Cart</button>
+                </div>
+            </div>
+        </section>
+
+        <aside id="cart">
+            <h2>Orbit Cart 🛒</h2>
+            <ul id="cart-items">
+                </ul>
+            <div class="border-t">
+                <p>
+                    Total:
+                    <span>₱<span id="total-price">0</span></span>
+                </p>
+                <button class="buy-now-button" onclick="openCheckoutModal()">Proceed to Checkout</button>
+            </div>
+        </aside>
+    </main>
+
+    <div id="signupModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Sign Up</h2>
+            <div class="input-group">
+                <label for="signup-username">Username:</label>
+                <input type="text" id="signup-username">
+            </div>
+            <div class="input-group">
+                <label for="signup-email">Email:</label>
+                <input type="email" id="signup-email">
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="signup-password">Password:</label>
+                <input type="password" id="signup-password">
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitSignup()" class="primary">Submit</button>
+                <button onclick="closeSignupModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Log In</h2>
+            <div class="input-group">
+                <label for="login-username">Username/Email:</label>
+                <input type="text" id="login-username">
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password">
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitLogin()" class="primary">Submit</button>
+                <button onclick="closeLoginModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Checkout Details</h2>
+            <form id="checkoutForm">
+                <h3 style="margin-top: 1rem; color: var(--primary); font-size: 1.25rem;">Shipping Information</h3>
+                <div class="input-group">
+                    <label for="shipping-name">Full Name:</label>
+                    <input type="text" id="shipping-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="shipping-address">Delivery Address:</label>
+                    <input type="text" id="shipping-address" required>
+                </div>
+                <div class="input-group">
+                    <label for="shipping-contact">Contact Number:</label>
+                    <input type="tel" id="shipping-contact" required pattern="[0-9]+">
+                </div>
+
+                <h3 style="margin-top: 1.5rem; color: var(--secondary); font-size: 1.25rem;">Discount Code</h3>
+                <div class="input-group" style="display: flex; gap: 0.5rem; align-items: flex-end;">
+                    <div style="flex-grow: 1;">
+                        <label for="discount-code">Enter Code:</label>
+                        <input type="text" id="discount-code" placeholder="e.g., MILKY10">
+                    </div>
+                    <button type="button" class="primary" style="background-color: var(--secondary); color: var(--dark-bg); padding: 0.75rem 1rem; height: 44px; font-weight: 600;" onclick="applyDiscount()">Apply</button>
+                </div>
+                <h3 style="margin-top: 1.5rem; color: var(--primary); font-size: 1.25rem;">Payment Method</h3>
+                <div class="input-group">
+                    <label for="payment-method">Method:</label>
+                    <select id="payment-method" required>
+                        <option value="">Select a method</option>
+                        <option value="cod">Cash on Delivery (COD)</option>
+                        <option value="gcash">GCash</option>
+                        <option value="card">Credit/Debit Card (Simulated)</option>
+                    </select>
+                </div>
+            </form>
+
+            <div class="modal-actions">
+                <button onclick="closeCheckoutModal()">Cancel</button>
+                <button class="primary" onclick="submitCheckout()">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="productDetailsModal" class="modal-overlay">
+        <div class="modal-content">
+            <img id="product-detail-img" src="" alt="Milk Tea Image">
+            <h3 id="product-detail-name">Product Name</h3>
+            <p style="color: var(--success-color);">₱<span id="product-detail-price">0</span></p>
+            <p id="product-description" style="font-style: italic;"></p>
+            <div class="modal-actions" style="justify-content: space-between;">
+                <button id="detail-add-to-cart" class="primary" style="margin: 0; background-color: var(--success-color); color: var(--dark-bg); width: 60%;" onclick="closeProductDetailsModal()">Add to Cart & Close</button>
+                <button onclick="closeProductDetailsModal()" style="margin: 0; width: 30%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="messageModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Message</h3>
+            <p id="modalBody"></p>
+            <div class="modal-actions" style="justify-content: center;">
+                <button onclick="closeMessageModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Global State Variables
+        let cart = [];
+        // Stores the user object {id, username}
+        let currentLoggedInUser = null;
+        let isLoggedIn = false;
+
+        // Discount State
+        let discountApplied = 0;
+        const VALID_DISCOUNT_CODE = 'MILKY10';
+        const DISCOUNT_RATE = 0.10; // 10% discount
+
+        // --- Utility Functions for Modals (Same) ---
+        function showModal(modalId) { document.getElementById(modalId).style.display = 'flex'; }
+        function closeModal(modalId) { document.getElementById(modalId).style.display = 'none'; }
+        function showMessage(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = message.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            showModal('messageModal');
+        }
+        function closeMessageModal() { closeModal('messageModal'); }
+
+
+        // --- AUTH UI Management (Updated for currentLoggedInUser) ---
+        function updateAuthUI() {
+            const authButtonsContainer = document.getElementById('auth-buttons');
+            authButtonsContainer.innerHTML = '';
+
+            if (isLoggedIn && currentLoggedInUser) {
+                const welcomeSpan = document.createElement('span');
+                welcomeSpan.textContent = `Welcome, ${currentLoggedInUser.username}!`;
+                welcomeSpan.style.color = 'var(--primary)';
+                welcomeSpan.style.marginRight = '1rem';
+                welcomeSpan.style.fontWeight = 'bold';
+
+                const logoutButton = document.createElement('button');
+                logoutButton.textContent = 'Log Out';
+                logoutButton.className = 'logout-button';
+                logoutButton.onclick = logout;
+
+                authButtonsContainer.appendChild(welcomeSpan);
+                authButtonsContainer.appendChild(logoutButton);
+            } else {
+                authButtonsContainer.innerHTML = `
+                    <button onclick="openLoginModal()" class="login">Log In</button>
+                    <button onclick="openSignupModal()" class="signup">Sign Up</button>
+                `;
+            }
+        }
+
+        // --- AUTHENTICATION FUNCTIONS ---
+
+        function openSignupModal() {
+            document.getElementById('signup-username').value = '';
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-password').value = '';
+            showModal('signupModal');
+        }
+        function closeSignupModal() { closeModal('signupModal'); }
+
+        async function submitSignup() {
+            const username = document.getElementById('signup-username').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+
+            if (!username || !email || !password) {
+                showMessage('Signup Error', 'Please fill out all fields.');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showMessage('Registration Successful! 🎉', `Account for **${username}** created! You can now log in.`);
+                    closeSignupModal();
+                } else {
+                    showMessage('Signup Error', data.message);
+                }
+
+            } catch (error) {
+                console.error('Signup fetch error:', error);
+                showMessage('Connection Error', 'Could not connect to the server for registration.');
+            }
+        }
+
+        function openLoginModal() {
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            showModal('loginModal');
+        }
+        function closeLoginModal() { closeModal('loginModal'); }
+
+        async function submitLogin() {
+            const credential = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            if (!credential || !password) {
+                showMessage('Login Error', 'Please enter your credentials.');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ credential, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    isLoggedIn = true;
+                    // Store the user object {id, username}
+                    currentLoggedInUser = data.user;
+                    showMessage('Login Successful! 🥳', `Welcome back, ${currentLoggedInUser.username}! Happy shopping.`);
+                    closeLoginModal();
+                    updateAuthUI();
+                } else {
+                    showMessage('Login Failed', data.message);
+                }
+
+            } catch (error) {
+                console.error('Login fetch error:', error);
+                showMessage('Connection Error', 'Could not connect to the server for login.');
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            showMessage('Logged Out', `Goodbye, ${currentLoggedInUser.username}. You have been logged out.`);
+            currentLoggedInUser = null; // Clear the current user
+            updateAuthUI();
+        }
+
+        // --- CART and CHECKOUT FUNCTIONS ---
+
+        function applyDiscount() {
+            const inputCode = document.getElementById('discount-code').value.trim().toUpperCase();
+
+            if (cart.length === 0) {
+                showMessage('Discount Error', 'Cannot apply a discount to an empty cart.');
+                return;
+            }
+
+            if (inputCode === VALID_DISCOUNT_CODE) {
+                if (discountApplied === DISCOUNT_RATE) {
+                    showMessage('Code Applied', `The **${VALID_DISCOUNT_CODE}** discount is already active.`);
+                    return;
+                }
+
+                discountApplied = DISCOUNT_RATE;
+                renderCart();
+
+                showMessage('Success! 🌟', `Discount code **${VALID_DISCOUNT_CODE}** applied! You get **10% OFF** your total.`);
+
+            } else {
+                if (discountApplied > 0) {
+                     showMessage('Discount Removed', `The previous discount was removed. **${inputCode}** is not valid.`);
+                } else {
+                     showMessage('Invalid Code', `The code **${inputCode}** is not valid. Please try again.`);
+                }
+                discountApplied = 0;
+                renderCart();
+            }
+        }
+
+        function renderCart() {
+            const cartList = document.getElementById('cart-items');
+            const totalSpan = document.getElementById('total-price');
+            cartList.innerHTML = '';
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                 cartList.innerHTML = '<li style="color: var(--muted); text-align: center;">Your orbit is empty.</li>';
+                 discountApplied = 0;
+            }
+
+            cart.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.className = 'cart-item';
+                li.innerHTML = `
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span style="display: flex; align-items: center;">
+                        ₱${(item.price * item.quantity).toLocaleString()}
+                        <button class="remove-item" onclick="removeFromCart(${index})" style="margin-left: 0.5rem;">x</button>
+                    </span>
+                `;
+                cartList.appendChild(li);
+                subtotal += item.price * item.quantity;
+            });
+
+            let finalTotal = subtotal;
+
+            if (discountApplied > 0) {
+                const discountAmount = Math.round(subtotal * discountApplied);
+                finalTotal = subtotal - discountAmount;
+
+                const discountLi = document.createElement('li');
+                discountLi.className = 'cart-item';
+                discountLi.style.fontWeight = 'normal';
+                discountLi.innerHTML = `
+                    <span style="color: var(--secondary);">Discount (${VALID_DISCOUNT_CODE}):</span>
+                    <span style="color: var(--secondary);">- ₱${discountAmount.toLocaleString()}</span>
+                `;
+                cartList.appendChild(discountLi);
+            }
+
+            totalSpan.textContent = finalTotal.toLocaleString();
+            // Return the raw number total for accurate database submission
+            return finalTotal;
+        }
+
+        function addToCart(id, name, price) {
+            const existingItemIndex = cart.findIndex(item => item.id === id);
+
+            if (existingItemIndex > -1) {
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+
+            showMessage('Item Added 💫', `**${name}** has been added to your cart.`);
+            renderCart();
+        }
+
+        function removeFromCart(index) {
+            showMessage('Item Removed 🗑️', `Removed **${cart[index].name}** from the cart.`);
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function openProductDetails(productCard) {
+            const id = productCard.getAttribute('data-id');
+            const name = productCard.getAttribute('data-name');
+            const price = parseInt(productCard.getAttribute('data-price'));
+            const desc = productCard.getAttribute('data-desc');
+            const img_src = productCard.querySelector('img').src;
+
+            document.getElementById('product-detail-img').src = img_src;
+            document.getElementById('product-detail-name').textContent = name;
+            document.getElementById('product-detail-price').textContent = price.toLocaleString();
+            document.getElementById('product-description').textContent = desc;
+
+            const detailButton = document.getElementById('detail-add-to-cart');
+            detailButton.onclick = function() {
+                addToCart(id, name, price);
+                closeProductDetailsModal();
+            };
+
+            showModal('productDetailsModal');
+        }
+
+        function closeProductDetailsModal() {
+            closeModal('productDetailsModal');
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showMessage('Checkout Blocked', 'Your cart is empty! Add items before proceeding.');
+                return;
+            }
+
+            if (!isLoggedIn) {
+                 showMessage('Checkout Blocked', 'Please **Log In** first to proceed with your order and delivery details.');
+                 return;
+            }
+
+            document.getElementById('checkoutForm').reset();
+            showModal('checkoutModal');
+        }
+
+        function closeCheckoutModal() {
+            closeModal('checkoutModal');
+        }
+
+        async function submitCheckout() {
+            const form = document.getElementById('checkoutForm');
+
+            // Simple check for form validity
+            const requiredInputs = form.querySelectorAll('[required]');
+            let isValid = true;
+            requiredInputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                }
+            });
+
+            if (!isValid) {
+                showMessage('Missing Info', 'Please fill in all required shipping and payment fields.');
+                return;
+            }
+
+            // Critical check for logged-in user ID
+            if (!currentLoggedInUser || !currentLoggedInUser.id) {
+                showMessage('Error', 'User ID is missing. Please log in again.');
+                return;
+            }
+
+
+            const name = document.getElementById('shipping-name').value.trim();
+            const address = document.getElementById('shipping-address').value.trim();
+            const contact = document.getElementById('shipping-contact').value.trim();
+            const method = form['payment-method'].value;
+
+            // Get the raw number total (important for database)
+            const finalTotalValue = renderCart();
+            // Convert to a string without formatting for Flask
+            const cleanedTotalString = String(finalTotalValue);
+
+            // Data to be sent to the Flask backend
+            const orderData = {
+                user_id: currentLoggedInUser.id, // Ensure this is the integer ID
+                shipping_name: name,
+                address: address,
+                contact: contact,
+                payment_method: method,
+                cart: cart, // The array of items
+                total_price: cleanedTotalString // Send clean number string
+            };
+
+            try {
+                const response = await fetch('/api/place_order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Success response from Flask
+                    showMessage(
+                        'Order Placed! 🚀',
+                        `Thank you, **${name}**! Your order has been placed (Order ID: **${data.order_id}**).
+                        <br><br>
+                        **Final Total:** ₱${finalTotalValue.toLocaleString()}
+                        <br>
+                        Your drinks are on their way to your galaxy! (Order saved to DB)`
+                    );
+
+                    // Reset state and UI
+                    cart = [];
+                    discountApplied = 0;
+                    renderCart();
+                    closeCheckoutModal();
+                } else {
+                    // Error response from Flask
+                    showMessage('Order Error', `Failed to place order: ${data.message}`);
+                }
+
+            } catch (error) {
+                console.error('Checkout fetch error:', error);
+                showMessage('Connection Error', 'Could not connect to the server to place the order.');
+            }
+        }
+
+
+        // INITIAL LOAD: Render the cart and auth UI
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCart();
+            updateAuthUI();
+        });
+    </script>
+
+</body>
+</html>
